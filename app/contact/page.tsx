@@ -1,19 +1,21 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import SectionWrapper from '@/components/SectionWrapper';
-import Button from '@/components/Button';
+import { useState } from "react";
+import SectionWrapper from "@/components/SectionWrapper";
+import Button from "@/components/Button";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
+    name: "",
+    email: "",
+    message: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert('This is a static form. In production, this would send your message to our team!');
+    alert(
+      "This is a static form. In production, this would send your message to our team!",
+    );
   };
 
   return (
@@ -35,7 +37,9 @@ export default function Contact() {
         <div className="grid md:grid-cols-2 gap-16">
           {/* Contact Form */}
           <div>
-            <h2 className="text-3xl font-bold text-black mb-8">Send Us a Message</h2>
+            <h2 className="text-3xl font-bold text-black mb-8">
+              Send Us a Message
+            </h2>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label
@@ -48,7 +52,9 @@ export default function Contact() {
                   type="text"
                   id="name"
                   value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, name: e.target.value })
+                  }
                   className="w-full px-4 py-3 border-2 border-zinc-300 focus:border-black focus:outline-none transition-colors"
                   required
                 />
@@ -65,7 +71,9 @@ export default function Contact() {
                   type="email"
                   id="email"
                   value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
                   className="w-full px-4 py-3 border-2 border-zinc-300 focus:border-black focus:outline-none transition-colors"
                   required
                 />
@@ -82,7 +90,9 @@ export default function Contact() {
                   id="message"
                   rows={6}
                   value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
+                  }
                   className="w-full px-4 py-3 border-2 border-zinc-300 focus:border-black focus:outline-none transition-colors resize-none"
                   required
                 />
@@ -100,7 +110,9 @@ export default function Contact() {
 
           {/* Contact Info */}
           <div>
-            <h2 className="text-3xl font-bold text-black mb-8">Contact Information</h2>
+            <h2 className="text-3xl font-bold text-black mb-8">
+              Contact Information
+            </h2>
             <div className="space-y-8">
               <div>
                 <h3 className="text-xl font-semibold mb-2">Email</h3>
@@ -150,11 +162,7 @@ export default function Contact() {
 
               <div>
                 <h3 className="text-xl font-semibold mb-2">Based In</h3>
-                <p className="text-zinc-600">
-                  Originally Cairo, Egypt
-                  <br />
-                  Expanding to London & Tokyo
-                </p>
+                <p className="text-zinc-600">Originally Cairo, Egypt</p>
               </div>
 
               <div>
@@ -169,7 +177,8 @@ export default function Contact() {
             <div className="mt-12 p-6 bg-[#F5F1E8]">
               <h3 className="font-semibold mb-3">Collaboration Inquiries</h3>
               <p className="text-sm text-zinc-600 mb-4">
-                Interested in collaborating with Faces? We're open to partnerships with:
+                Interested in collaborating with Faces? We're open to
+                partnerships with:
               </p>
               <ul className="text-sm text-zinc-600 space-y-2">
                 <li>• Fashion influencers & micro-influencers</li>
@@ -194,8 +203,8 @@ export default function Contact() {
                 How long does it take to create a custom piece?
               </h3>
               <p className="text-zinc-600">
-                Custom pieces typically take 2-4 weeks from design approval to completion,
-                depending on complexity and current demand.
+                Custom pieces typically take 2-4 weeks from design approval to
+                completion, depending on complexity and current demand.
               </p>
             </div>
             <div className="bg-white p-6">
@@ -203,8 +212,8 @@ export default function Contact() {
                 Do you ship internationally?
               </h3>
               <p className="text-zinc-600">
-                Yes! We ship worldwide with special focus on London and Tokyo markets.
-                Shipping times vary by location.
+                Yes! We ship worldwide with special focus on London and Tokyo
+                markets. Shipping times vary by location.
               </p>
             </div>
             <div className="bg-white p-6">
@@ -212,8 +221,8 @@ export default function Contact() {
                 Can I see the design before you paint it?
               </h3>
               <p className="text-zinc-600">
-                Absolutely. We provide digital mockups or sketches for approval before
-                starting the hand-painting process.
+                Absolutely. We provide digital mockups or sketches for approval
+                before starting the hand-painting process.
               </p>
             </div>
             <div className="bg-white p-6">
@@ -221,8 +230,8 @@ export default function Contact() {
                 How do I care for my hand-painted piece?
               </h3>
               <p className="text-zinc-600">
-                We use high-quality fabric paints. Turn inside out, wash cold, and hang
-                dry. Detailed care instructions come with every piece.
+                We use high-quality fabric paints. Turn inside out, wash cold,
+                and hang dry. Detailed care instructions come with every piece.
               </p>
             </div>
           </div>

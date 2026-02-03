@@ -122,8 +122,7 @@ export default function Home() {
             From Cairo to London & Tokyo
           </h2>
           <p className="text-zinc-700 text-lg leading-relaxed mb-12">
-            Our designs are a cultural fusion—rooted in Egyptian artistry and expanded with the bold
-            street style of London and the pop-art aesthetics of Tokyo's Harajuku scene. Art you can
+            Our designs are a cultural fusion—rooted in Egyptian artistry. Art you can
             wear, no matter where you are.
           </p>
           <div className="grid md:grid-cols-3 gap-8 text-left">
