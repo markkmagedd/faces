@@ -1,20 +1,22 @@
-import React from 'react';
+import React from "react";
 
 interface SectionWrapperProps {
   children: React.ReactNode;
   className?: string;
-  backgroundColor?: 'white' | 'beige' | 'gray';
+  backgroundColor?: "white" | "warm" | "orange" | "blue" | "yellow";
 }
 
 const SectionWrapper: React.FC<SectionWrapperProps> = ({
   children,
-  className = '',
-  backgroundColor = 'white',
+  className = "",
+  backgroundColor = "white",
 }) => {
   const bgColors = {
-    white: 'bg-white',
-    beige: 'bg-[#F5F1E8]',
-    gray: 'bg-zinc-50',
+    white: "bg-white",
+    warm: "bg-[#FFF4E6]",
+    orange: "bg-gradient-to-br from-orange-100 to-orange-50",
+    blue: "bg-gradient-to-br from-blue-100 to-blue-50",
+    yellow: "bg-gradient-to-br from-yellow-100 to-yellow-50",
   };
 
   return (

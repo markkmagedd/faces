@@ -1,265 +1,318 @@
-import SectionWrapper from '@/components/SectionWrapper';
-import Button from '@/components/Button';
+import SectionWrapper from "@/components/SectionWrapper";
+import Button from "@/components/Button";
+import Link from "next/link";
 
 export default function Sustainability() {
   return (
     <>
       {/* Hero Section */}
-      <section className="bg-[#F5F1E8] pt-24 pb-16">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-          <h1 className="text-5xl md:text-7xl font-bold text-black mb-6">
+      <section className="bg-gradient-to-br from-blue-400 via-green-300 to-green-400 pt-32 pb-16 relative overflow-hidden">
+        <div className="absolute top-20 right-20 w-64 h-64 blob-yellow opacity-30 animate-pulse"></div>
+        <div className="absolute bottom-10 left-10 w-80 h-80 blob-orange opacity-20"></div>
+
+        <div className="max-w-7xl mx-auto px-6 text-center relative z-10">
+          <h1 className="text-6xl md:text-8xl font-black text-black mb-6 uppercase italic">
             Sustainability
           </h1>
-          <p className="text-lg md:text-xl text-zinc-700 max-w-2xl mx-auto">
-            Fashion that respects the planet. Art that lasts a lifetime.
+          <p className="text-xl md:text-2xl text-black/80 max-w-3xl mx-auto font-bold">
+            Fashion with purpose. Art with responsibility. Creating beauty while
+            protecting our planet.
           </p>
         </div>
       </section>
 
       {/* Our Commitment */}
-      <SectionWrapper backgroundColor="white">
-        <div className="max-w-4xl mx-auto text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">
-            Our Commitment to the Planet
+      <SectionWrapper backgroundColor="warm">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl md:text-6xl font-black text-black mb-8 text-center uppercase italic">
+            Our Commitment
           </h2>
-          <p className="text-zinc-600 text-lg leading-relaxed">
-            At Faces, we believe that fashion should be beautiful, meaningful, and
-            sustainable. Every decision we make—from sourcing materials to our production
-            process—is guided by our commitment to reducing environmental impact and
-            promoting conscious consumption.
+          <p className="text-center text-xl text-zinc-700 mb-16 max-w-4xl mx-auto font-medium leading-relaxed">
+            At <strong className="text-orange-600 font-black">Faces</strong>, we
+            believe that creating art shouldn't come at the cost of our
+            environment. Every piece we make is a step toward more sustainable,
+            ethical, and conscious fashion.
           </p>
-        </div>
 
-        {/* Key Pillars */}
-        <div className="grid md:grid-cols-3 gap-8">
-          <div className="text-center">
-            <div className="w-20 h-20 bg-green-100 rounded-full mx-auto mb-6 flex items-center justify-center">
-              <svg
-                className="w-10 h-10 text-green-700"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-                />
-              </svg>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-gradient-to-br from-orange-100 to-orange-50 p-10 rounded-3xl border-4 border-orange-300 shadow-xl">
+              <div className="text-5xl mb-4">♻️</div>
+              <h3 className="text-3xl font-black text-black mb-4 uppercase">
+                Upcycling First
+              </h3>
+              <p className="text-zinc-800 text-base font-medium leading-relaxed">
+                We source high-quality second-hand denim and give it new life.
+                Rather than contributing to textile waste, we transform existing
+                pieces into unique works of art. Every jacket, jean, or bag we
+                paint is one less item in a landfill.
+              </p>
             </div>
-            <h3 className="text-2xl font-bold mb-3">Upcycling</h3>
-            <p className="text-zinc-600">
-              Send us your old denim, and we'll transform it into wearable art. Giving new
-              life to forgotten pieces.
-            </p>
-          </div>
 
-          <div className="text-center">
-            <div className="w-20 h-20 bg-blue-100 rounded-full mx-auto mb-6 flex items-center justify-center">
-              <svg
-                className="w-10 h-10 text-blue-700"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-            </div>
-            <h3 className="text-2xl font-bold mb-3">Made-to-Order</h3>
-            <p className="text-zinc-600">
-              Every piece is created after you order. Zero waste from overproduction or
-              unsold inventory.
-            </p>
-          </div>
-
-          <div className="text-center">
-            <div className="w-20 h-20 bg-purple-100 rounded-full mx-auto mb-6 flex items-center justify-center">
-              <svg
-                className="w-10 h-10 text-purple-700"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                />
-              </svg>
-            </div>
-            <h3 className="text-2xl font-bold mb-3">Quality Materials</h3>
-            <p className="text-zinc-600">
-              Durable fabric paints and high-quality denim designed to last for years, not
-              seasons.
-            </p>
-          </div>
-        </div>
-      </SectionWrapper>
-
-      {/* Against Fast Fashion */}
-      <SectionWrapper backgroundColor="beige">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">
-              Standing Against Fast Fashion
-            </h2>
-            <p className="text-zinc-600 leading-relaxed mb-6">
-              The fashion industry is one of the largest polluters globally. Mass-produced
-              clothing ends up in landfills, water sources are contaminated, and workers are
-              exploited. We reject this model entirely.
-            </p>
-            <p className="text-zinc-600 leading-relaxed mb-6">
-              Faces operates on a slow fashion philosophy:
-            </p>
-            <ul className="space-y-3 text-zinc-600">
-              <li className="flex items-start">
-                <span className="mr-3 text-xl">✓</span>
-                <span>No mass production or factory lines</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-3 text-xl">✓</span>
-                <span>Hand-painted by skilled local artists</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-3 text-xl">✓</span>
-                <span>Limited capsule collections to maintain exclusivity</span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-3 text-xl">✓</span>
-                <span>Pieces designed to last years, not one season</span>
-              </li>
-            </ul>
-          </div>
-          <div className="aspect-square bg-zinc-200 rounded-sm"></div>
-        </div>
-      </SectionWrapper>
-
-      {/* Upcycling Service */}
-      <SectionWrapper backgroundColor="white">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-black mb-12 text-center">
-            Our Upcycling Service
-          </h2>
-          <div className="bg-[#F5F1E8] p-8 md:p-12 mb-12">
-            <h3 className="text-2xl font-bold mb-4">How It Works</h3>
-            <ol className="space-y-4 text-zinc-700">
-              <li className="flex items-start">
-                <span className="font-bold mr-3 text-xl">1.</span>
-                <span>
-                  <strong>Send Your Old Denim:</strong> Mail us your old jeans, jacket, or
-                  bag that you no longer wear.
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="font-bold mr-3 text-xl">2.</span>
-                <span>
-                  <strong>Design Consultation:</strong> Tell us your vision or let our
-                  artists create something unique for you.
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="font-bold mr-3 text-xl">3.</span>
-                <span>
-                  <strong>Hand-Painted Transformation:</strong> We hand-paint your piece,
-                  giving it a completely new life.
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="font-bold mr-3 text-xl">4.</span>
-                <span>
-                  <strong>Receive Your Renewed Piece:</strong> Get back a one-of-a-kind
-                  wearable art piece with a story.
-                </span>
-              </li>
-            </ol>
-            <div className="mt-8 pt-8 border-t border-zinc-300">
-              <p className="text-zinc-600">
-                <strong>Pricing:</strong> Starting at £40 / ¥7,000 (depending on design
-                complexity)
+            <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-10 rounded-3xl border-4 border-blue-300 shadow-xl">
+              <div className="text-5xl mb-4">🎨</div>
+              <h3 className="text-3xl font-black text-black mb-4 uppercase">
+                Eco-Friendly Materials
+              </h3>
+              <p className="text-zinc-800 text-base font-medium leading-relaxed">
+                We exclusively use{" "}
+                <strong className="font-bold">
+                  non-toxic, water-based fabric paints
+                </strong>{" "}
+                that are safe for both our artists and the environment. Our
+                paints are long-lasting, washable, and free from harmful
+                chemicals.
               </p>
             </div>
           </div>
-          <div className="text-center">
-            <Button href="/custom" variant="primary">
-              Start Your Upcycling Journey
-            </Button>
+        </div>
+      </SectionWrapper>
+
+      {/* Impact Stats */}
+      <SectionWrapper backgroundColor="blue">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl md:text-6xl font-black text-black mb-16 text-center uppercase italic">
+            Our Impact
+          </h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-white p-10 rounded-3xl shadow-xl text-center transform hover:scale-105 transition-transform">
+              <div className="text-6xl font-black text-orange-600 mb-4">
+                500+
+              </div>
+              <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                Items Upcycled
+              </h3>
+              <p className="text-zinc-700 text-base font-medium">
+                Denim pieces saved from landfills and transformed into wearable
+                art
+              </p>
+            </div>
+
+            <div className="bg-white p-10 rounded-3xl shadow-xl text-center transform hover:scale-105 transition-transform">
+              <div className="text-6xl font-black text-blue-600 mb-4">0%</div>
+              <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                Mass Production
+              </h3>
+              <p className="text-zinc-700 text-base font-medium">
+                Every piece is handmade to order, eliminating overproduction
+                waste
+              </p>
+            </div>
+
+            <div className="bg-white p-10 rounded-3xl shadow-xl text-center transform hover:scale-105 transition-transform">
+              <div className="text-6xl font-black text-green-600 mb-4">
+                100%
+              </div>
+              <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                Eco-Friendly Paints
+              </h3>
+              <p className="text-zinc-700 text-base font-medium">
+                All our materials are water-based, non-toxic, and
+                environmentally safe
+              </p>
+            </div>
           </div>
         </div>
       </SectionWrapper>
 
-      {/* Environmental Impact */}
-      <SectionWrapper backgroundColor="beige">
+      {/* Process */}
+      <SectionWrapper backgroundColor="white">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-black mb-12 text-center">
-            Our Environmental Impact
+          <h2 className="text-5xl md:text-6xl font-black text-black mb-16 text-center uppercase italic">
+            Our Sustainable Process
+          </h2>
+          <div className="space-y-8">
+            <div className="flex gap-6 items-start">
+              <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center text-white text-2xl font-black shadow-lg">
+                1
+              </div>
+              <div className="flex-1 bg-orange-50 p-8 rounded-3xl border-3 border-orange-200">
+                <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                  Source Responsibly
+                </h3>
+                <p className="text-zinc-800 text-base font-medium leading-relaxed">
+                  We carefully select high-quality second-hand denim from
+                  trusted suppliers, inspecting each piece for durability and
+                  potential. We prioritize vintage and pre-loved items that
+                  still have years of life ahead.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-6 items-start">
+              <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white text-2xl font-black shadow-lg">
+                2
+              </div>
+              <div className="flex-1 bg-blue-50 p-8 rounded-3xl border-3 border-blue-200">
+                <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                  Prepare with Care
+                </h3>
+                <p className="text-zinc-800 text-base font-medium leading-relaxed">
+                  Each item is cleaned using eco-friendly detergents and
+                  prepared for painting. Any minor repairs are made to ensure
+                  longevity, maximizing the life of the garment.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-6 items-start">
+              <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center text-white text-2xl font-black shadow-lg">
+                3
+              </div>
+              <div className="flex-1 bg-yellow-50 p-8 rounded-3xl border-3 border-yellow-200">
+                <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                  Hand-Paint Artistry
+                </h3>
+                <p className="text-zinc-800 text-base font-medium leading-relaxed">
+                  Our artists use premium, water-based fabric paints that are
+                  durable, non-toxic, and safe for the environment. Each design
+                  is unique and created with passion and precision.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-6 items-start">
+              <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center text-white text-2xl font-black shadow-lg">
+                4
+              </div>
+              <div className="flex-1 bg-green-50 p-8 rounded-3xl border-3 border-green-200">
+                <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                  Package Thoughtfully
+                </h3>
+                <p className="text-zinc-800 text-base font-medium leading-relaxed">
+                  We use recycled and recyclable packaging materials. No plastic
+                  wrapping, no excessive packaging—just what's necessary to
+                  protect your art piece during shipping.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </SectionWrapper>
+
+      {/* Future Goals */}
+      <SectionWrapper backgroundColor="orange">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl md:text-6xl font-black text-black mb-12 text-center uppercase italic">
+            Our Goals for The Future
           </h2>
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white p-8">
-              <h3 className="text-xl font-bold mb-4 text-green-700">What We Do</h3>
-              <ul className="space-y-3 text-zinc-600">
-                <li>✓ Zero waste from overproduction</li>
-                <li>✓ Eco-friendly, non-toxic fabric paints</li>
-                <li>✓ Reduced carbon footprint (made-to-order)</li>
-                <li>✓ Upcycling services to extend garment life</li>
-                <li>✓ Limited drops to prevent excess consumption</li>
-                <li>✓ Support local artists, not factories</li>
-              </ul>
+            <div className="bg-white p-8 rounded-3xl shadow-xl">
+              <div className="text-4xl mb-4">🌱</div>
+              <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                Carbon Neutral by 2026
+              </h3>
+              <p className="text-zinc-700 text-base font-medium leading-relaxed">
+                We're working to offset all carbon emissions from our studios
+                and shipping through verified environmental programs and
+                partnerships.
+              </p>
             </div>
-            <div className="bg-white p-8">
-              <h3 className="text-xl font-bold mb-4 text-red-700">What We Avoid</h3>
-              <ul className="space-y-3 text-zinc-600">
-                <li>✗ Mass production and factory exploitation</li>
-                <li>✗ Harmful chemical dyes and treatments</li>
-                <li>✗ Excessive inventory and landfill waste</li>
-                <li>✗ Microplastic pollution from synthetics</li>
-                <li>✗ Fast-fashion business models</li>
-                <li>✗ Disposable, low-quality materials</li>
-              </ul>
+
+            <div className="bg-white p-8 rounded-3xl shadow-xl">
+              <div className="text-4xl mb-4">🤝</div>
+              <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                Community Workshops
+              </h3>
+              <p className="text-zinc-700 text-base font-medium leading-relaxed">
+                We plan to host free workshops in Cairo teaching upcycling and
+                sustainable fashion practices to our local community and
+                visiting customers.
+              </p>
+            </div>
+
+            <div className="bg-white p-8 rounded-3xl shadow-xl">
+              <div className="text-4xl mb-4">💧</div>
+              <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                Water Conservation
+              </h3>
+              <p className="text-zinc-700 text-base font-medium leading-relaxed">
+                Implementing water recycling systems in our studios to minimize
+                water waste during the cleaning and painting process.
+              </p>
+            </div>
+
+            <div className="bg-white p-8 rounded-3xl shadow-xl">
+              <div className="text-4xl mb-4">📚</div>
+              <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                Transparency Reports
+              </h3>
+              <p className="text-zinc-700 text-base font-medium leading-relaxed">
+                Publishing annual sustainability reports to track our progress
+                and hold ourselves accountable to our environmental commitments.
+              </p>
             </div>
           </div>
         </div>
       </SectionWrapper>
 
-      {/* Customer Loyalty */}
-      <SectionWrapper backgroundColor="white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">
-            Built to Last, Made to Cherish
+      {/* Care Instructions */}
+      <SectionWrapper backgroundColor="warm">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-5xl md:text-6xl font-black text-black mb-12 text-center uppercase italic">
+            Care for Your Piece
           </h2>
-          <p className="text-zinc-600 text-lg leading-relaxed mb-8">
-            When you invest in a Faces piece, you're not just buying clothing—you're
-            acquiring wearable art that will remain unique and valuable for years to come.
-            Our limited global drops and personalization ensure exclusivity and loyalty.
-          </p>
-          <p className="text-zinc-700 text-xl font-semibold italic">
-            "Fashion fades. Art endures."
-          </p>
+          <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-10 rounded-3xl border-4 border-blue-300 shadow-xl">
+            <p className="text-lg text-zinc-800 mb-6 font-medium leading-relaxed">
+              To ensure your hand-painted piece lasts for years to come:
+            </p>
+            <ul className="space-y-4 text-base text-zinc-800">
+              <li className="flex gap-4 font-medium">
+                <span className="text-2xl">✓</span>
+                <span>
+                  <strong className="font-black">Wash inside out</strong> in
+                  cold water on a gentle cycle
+                </span>
+              </li>
+              <li className="flex gap-4 font-medium">
+                <span className="text-2xl">✓</span>
+                <span>
+                  <strong className="font-black">Air dry</strong> or tumble dry
+                  on low heat
+                </span>
+              </li>
+              <li className="flex gap-4 font-medium">
+                <span className="text-2xl">✓</span>
+                <span>
+                  <strong className="font-black">Avoid bleach</strong> and harsh
+                  chemicals
+                </span>
+              </li>
+              <li className="flex gap-4 font-medium">
+                <span className="text-2xl">✓</span>
+                <span>
+                  <strong className="font-black">Iron on low</strong> if needed
+                  (avoid direct contact with painted areas)
+                </span>
+              </li>
+            </ul>
+            <p className="mt-8 text-base text-zinc-700 font-bold">
+              Proper care extends the life of your piece and reduces the need
+              for replacement—better for you and the planet.
+            </p>
+          </div>
         </div>
       </SectionWrapper>
 
       {/* CTA */}
-      <SectionWrapper backgroundColor="beige">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">
-            Join the Sustainable Fashion Movement
+      <SectionWrapper backgroundColor="blue">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-5xl md:text-6xl font-black text-black mb-6 uppercase italic">
+            Join The Movement
           </h2>
-          <p className="text-zinc-700 text-lg mb-8">
-            Every Faces piece is a step toward a more sustainable, ethical fashion industry.
+          <p className="text-xl text-zinc-800 mb-10 font-medium">
+            Choose sustainable fashion. Choose unique art. Choose Faces.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button href="/gallery" variant="primary">
-              View Our Work
-            </Button>
-            <Button href="/custom" variant="outline">
-              Customize Your Piece
-            </Button>
+          <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <Link href="/gallery">
+              <Button variant="primary" className="text-lg">
+                Shop Sustainable
+              </Button>
+            </Link>
+            <Link href="/custom">
+              <Button variant="secondary" className="text-lg">
+                Design Your Own
+              </Button>
+            </Link>
           </div>
         </div>
       </SectionWrapper>

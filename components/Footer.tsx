@@ -1,14 +1,14 @@
-import Link from 'next/link';
+import Link from "next/link";
 
 const Footer = () => {
   return (
-    <footer className="bg-zinc-900 text-white">
+    <footer className="bg-gradient-to-br from-orange-600 via-orange-500 to-yellow-500 text-white">
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Brand */}
           <div>
-            <h3 className="text-2xl font-bold mb-4">faces</h3>
-            <p className="text-zinc-400 text-sm leading-relaxed">
+            <h3 className="text-3xl font-black mb-4 uppercase italic">FACES</h3>
+            <p className="text-white/90 text-sm leading-relaxed font-semibold">
               Global Fashion. Local Artistry. <br />
               Every Piece One-of-a-Kind.
             </p>
@@ -23,7 +23,7 @@ const Footer = () => {
               <li>
                 <Link
                   href="/gallery"
-                  className="text-zinc-400 text-sm hover:text-white transition-colors"
+                  className="text-white/90 text-sm hover:text-white transition-colors font-medium"
                 >
                   Gallery
                 </Link>
@@ -31,7 +31,7 @@ const Footer = () => {
               <li>
                 <Link
                   href="/custom"
-                  className="text-zinc-400 text-sm hover:text-white transition-colors"
+                  className="text-white/90 text-sm hover:text-white transition-colors font-medium"
                 >
                   Customize Your Piece
                 </Link>
@@ -39,7 +39,7 @@ const Footer = () => {
               <li>
                 <Link
                   href="/about"
-                  className="text-zinc-400 text-sm hover:text-white transition-colors"
+                  className="text-white/90 text-sm hover:text-white transition-colors font-medium"
                 >
                   About Us
                 </Link>
@@ -47,7 +47,7 @@ const Footer = () => {
               <li>
                 <Link
                   href="/sustainability"
-                  className="text-zinc-400 text-sm hover:text-white transition-colors"
+                  className="text-white/90 text-sm hover:text-white transition-colors font-medium"
                 >
                   Sustainability
                 </Link>
@@ -96,7 +96,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom */}
-        <div className="mt-12 pt-8 border-t border-zinc-800 text-center text-zinc-500 text-sm">
+        <div className="mt-12 pt-8 border-t-2 border-white/30 text-center text-white/80 text-sm font-medium">
           <p>&copy; {new Date().getFullYear()} Faces. All rights reserved.</p>
         </div>
       </div>

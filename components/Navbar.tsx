@@ -1,27 +1,38 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const Navbar = () => {
   const pathname = usePathname();
 
   const links = [
-    { href: '/', label: 'Home' },
-    { href: '/gallery', label: 'Gallery' },
-    { href: '/custom', label: 'Customize' },
-    { href: '/about', label: 'About' },
-    { href: '/sustainability', label: 'Sustainability' },
-    { href: '/contact', label: 'Contact' },
+    { href: "/", label: "Home" },
+    { href: "/gallery", label: "Gallery" },
+    { href: "/custom", label: "Customize" },
+    { href: "/pricing", label: "Pricing" },
+    { href: "/about", label: "About" },
+    { href: "/sustainability", label: "Sustainability" },
+    { href: "/contact", label: "Contact" },
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-zinc-200">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b-4 border-orange-500 shadow-md">
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="text-2xl font-bold tracking-tight text-black">
-            faces
+          <Link href="/" className="flex items-center gap-3">
+            <img
+              src="/1.png"
+              alt="Faces Logo"
+              className="w-12 h-12 object-contain"
+            />
+            <span
+              className="text-3xl font-black tracking-tight text-black uppercase italic"
+              style={{ fontFamily: "var(--font-playfair)" }}
+            >
+              FACES
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -30,8 +41,8 @@ const Navbar = () => {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`text-sm font-medium transition-colors hover:text-blue-600 ${
-                    pathname === link.href ? 'text-black' : 'text-zinc-600'
+                  className={`text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 ${
+                    pathname === link.href ? "text-orange-600" : "text-zinc-700"
                   }`}
                 >
                   {link.label}

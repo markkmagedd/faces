@@ -8,252 +8,321 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    subject: "",
     message: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     alert(
-      "This is a static form. In production, this would send your message to our team!",
+      "Thank you for reaching out! We will get back to you within 24-48 hours.",
     );
+    setFormData({ name: "", email: "", subject: "", message: "" });
   };
 
   return (
     <>
       {/* Hero Section */}
-      <section className="bg-[#F5F1E8] pt-24 pb-16">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-          <h1 className="text-5xl md:text-7xl font-bold text-black mb-6">
-            Get in Touch
+      <section className="bg-gradient-to-br from-blue-400 via-blue-300 to-orange-400 pt-32 pb-16 relative overflow-hidden">
+        <div className="absolute top-10 left-10 w-72 h-72 blob-yellow opacity-30 animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-56 h-56 blob-orange opacity-40"></div>
+
+        <div className="max-w-7xl mx-auto px-6 text-center relative z-10">
+          <h1 className="text-6xl md:text-8xl font-black text-black mb-6 uppercase italic">
+            Get In Touch
           </h1>
-          <p className="text-lg md:text-xl text-zinc-700 max-w-2xl mx-auto">
-            Have a question or want to collaborate? We'd love to hear from you.
+          <p className="text-xl md:text-2xl text-black/80 max-w-3xl mx-auto font-bold">
+            Questions? Ideas? Collaborations? We'd love to hear from you.
           </p>
         </div>
       </section>
 
-      {/* Contact Form & Info */}
-      <SectionWrapper backgroundColor="white">
-        <div className="grid md:grid-cols-2 gap-16">
-          {/* Contact Form */}
-          <div>
-            <h2 className="text-3xl font-bold text-black mb-8">
-              Send Us a Message
-            </h2>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-semibold text-black mb-2 uppercase tracking-wider"
+      {/* Contact Form + Info */}
+      <SectionWrapper backgroundColor="warm">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12">
+            {/* Contact Form */}
+            <div>
+              <h2 className="text-4xl md:text-5xl font-black text-black mb-8 uppercase italic">
+                Send Us A Message
+              </h2>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="block text-lg font-black text-black mb-3 uppercase tracking-wider"
+                  >
+                    Your Name *
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    value={formData.name}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
+                    placeholder="John Doe"
+                    className="w-full px-6 py-4 border-4 border-orange-300 focus:border-orange-500 focus:outline-none transition-colors rounded-2xl text-lg font-medium"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block text-lg font-black text-black mb-3 uppercase tracking-wider"
+                  >
+                    Email Address *
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    value={formData.email}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
+                    placeholder="john@example.com"
+                    className="w-full px-6 py-4 border-4 border-orange-300 focus:border-orange-500 focus:outline-none transition-colors rounded-2xl text-lg font-medium"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="subject"
+                    className="block text-lg font-black text-black mb-3 uppercase tracking-wider"
+                  >
+                    Subject *
+                  </label>
+                  <select
+                    id="subject"
+                    value={formData.subject}
+                    onChange={(e) =>
+                      setFormData({ ...formData, subject: e.target.value })
+                    }
+                    className="w-full px-6 py-4 border-4 border-orange-300 focus:border-orange-500 focus:outline-none transition-colors rounded-2xl text-lg font-medium bg-white"
+                    required
+                  >
+                    <option value="">Select a subject</option>
+                    <option value="general">General Inquiry</option>
+                    <option value="custom">Custom Order Question</option>
+                    <option value="shipping">Shipping & Delivery</option>
+                    <option value="collaboration">
+                      Collaboration Opportunity
+                    </option>
+                    <option value="press">Press & Media</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="message"
+                    className="block text-lg font-black text-black mb-3 uppercase tracking-wider"
+                  >
+                    Your Message *
+                  </label>
+                  <textarea
+                    id="message"
+                    rows={6}
+                    value={formData.message}
+                    onChange={(e) =>
+                      setFormData({ ...formData, message: e.target.value })
+                    }
+                    placeholder="Tell us how we can help..."
+                    className="w-full px-6 py-4 border-4 border-orange-300 focus:border-orange-500 focus:outline-none transition-colors resize-none rounded-2xl text-lg font-medium"
+                    required
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  variant="primary"
+                  className="w-full text-lg py-5"
                 >
-                  Your Name *
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border-2 border-zinc-300 focus:border-black focus:outline-none transition-colors"
-                  required
-                />
-              </div>
+                  Send Message
+                </Button>
+              </form>
+            </div>
 
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-semibold text-black mb-2 uppercase tracking-wider"
-                >
-                  Email Address *
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border-2 border-zinc-300 focus:border-black focus:outline-none transition-colors"
-                  required
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-semibold text-black mb-2 uppercase tracking-wider"
-                >
-                  Message *
-                </label>
-                <textarea
-                  id="message"
-                  rows={6}
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                  className="w-full px-4 py-3 border-2 border-zinc-300 focus:border-black focus:outline-none transition-colors resize-none"
-                  required
-                />
-              </div>
-
-              <Button type="submit" variant="primary" className="w-full">
-                Send Message
-              </Button>
-
-              <p className="text-sm text-zinc-500 text-center">
-                This is a static form for demonstration purposes.
-              </p>
-            </form>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h2 className="text-3xl font-bold text-black mb-8">
-              Contact Information
-            </h2>
+            {/* Contact Info */}
             <div className="space-y-8">
               <div>
-                <h3 className="text-xl font-semibold mb-2">Email</h3>
-                <a
-                  href="mailto:hello@faces-art.com"
-                  className="text-zinc-600 hover:text-black transition-colors"
-                >
-                  hello@faces-art.com
-                </a>
-              </div>
+                <h2 className="text-4xl md:text-5xl font-black text-black mb-8 uppercase italic">
+                  Reach Us Directly
+                </h2>
+                <div className="space-y-6">
+                  <div className="bg-gradient-to-br from-orange-100 to-orange-50 p-8 rounded-3xl border-4 border-orange-300 shadow-lg">
+                    <h3 className="text-2xl font-black text-black mb-4 uppercase flex items-center gap-3">
+                      <span className="text-3xl">📧</span> Email
+                    </h3>
+                    <p className="text-lg text-zinc-800 font-bold">
+                      hello@faces-denim.com
+                    </p>
+                  </div>
 
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Follow Us</h3>
-                <div className="flex gap-4">
-                  <a
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zinc-600 hover:text-black transition-colors"
-                    aria-label="Instagram"
-                  >
-                    <svg
-                      className="w-8 h-8"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                    </svg>
-                  </a>
-                  <a
-                    href="https://tiktok.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zinc-600 hover:text-black transition-colors"
-                    aria-label="TikTok"
-                  >
-                    <svg
-                      className="w-8 h-8"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
-                    </svg>
-                  </a>
+                  <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-8 rounded-3xl border-4 border-blue-300 shadow-lg">
+                    <h3 className="text-2xl font-black text-black mb-4 uppercase flex items-center gap-3">
+                      <span className="text-3xl">💬</span> Social Media
+                    </h3>
+                    <div className="space-y-2 text-lg text-zinc-800 font-bold">
+                      <p>Instagram: @faces.denim</p>
+                      <p>TikTok: @faces.official</p>
+                      <p>Facebook: /facesdenim</p>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-br from-yellow-100 to-yellow-50 p-8 rounded-3xl border-4 border-yellow-300 shadow-lg">
+                    <h3 className="text-2xl font-black text-black mb-4 uppercase flex items-center gap-3">
+                      <span className="text-3xl">📍</span> Our Studio
+                    </h3>
+                    <div className="text-base text-zinc-800 font-medium">
+                      <p className="font-black text-orange-600 mb-2 text-lg">
+                        🇪🇬 Cairo, Egypt
+                      </p>
+                      <p className="mb-4">Zamalek District, Cairo</p>
+                      <p className="text-sm text-zinc-600 leading-relaxed">
+                        All our pieces are hand-painted in our Cairo studio and
+                        shipped worldwide.
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Based In</h3>
-                <p className="text-zinc-600">Originally Cairo, Egypt</p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-semibold mb-2">Response Time</h3>
-                <p className="text-zinc-600">
-                  We typically respond within 24-48 hours during business days.
+              {/* Response Time */}
+              <div className="bg-white p-8 rounded-3xl shadow-xl border-4 border-zinc-200">
+                <h3 className="text-xl font-black text-black mb-3 uppercase">
+                  ⏱️ Response Time
+                </h3>
+                <p className="text-base text-zinc-700 font-medium">
+                  We typically respond within{" "}
+                  <strong className="font-black text-orange-600">
+                    24-48 hours
+                  </strong>{" "}
+                  during business days. For urgent custom orders, please mention
+                  "URGENT" in your subject line.
                 </p>
               </div>
-            </div>
-
-            {/* Social Proof */}
-            <div className="mt-12 p-6 bg-[#F5F1E8]">
-              <h3 className="font-semibold mb-3">Collaboration Inquiries</h3>
-              <p className="text-sm text-zinc-600 mb-4">
-                Interested in collaborating with Faces? We're open to
-                partnerships with:
-              </p>
-              <ul className="text-sm text-zinc-600 space-y-2">
-                <li>• Fashion influencers & micro-influencers</li>
-                <li>• Pop-up event organizers</li>
-                <li>• Concept stores & fashion boutiques</li>
-                <li>• Artists & creatives</li>
-              </ul>
             </div>
           </div>
         </div>
       </SectionWrapper>
 
       {/* FAQ Section */}
-      <SectionWrapper backgroundColor="beige">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-black mb-12 text-center">
+      <SectionWrapper backgroundColor="blue">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-5xl md:text-6xl font-black text-black mb-16 text-center uppercase italic">
             Frequently Asked Questions
           </h2>
           <div className="space-y-6">
-            <div className="bg-white p-6">
-              <h3 className="text-xl font-semibold mb-2">
-                How long does it take to create a custom piece?
+            <div className="bg-white p-8 rounded-3xl shadow-xl">
+              <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                How long does a custom order take?
               </h3>
-              <p className="text-zinc-600">
-                Custom pieces typically take 2-4 weeks from design approval to
-                completion, depending on complexity and current demand.
+              <p className="text-base text-zinc-700 font-medium leading-relaxed">
+                Custom orders typically take{" "}
+                <strong className="font-bold">2-4 weeks</strong> from design
+                approval to completion, plus shipping time. Rush orders may be
+                available—contact us to discuss.
               </p>
             </div>
-            <div className="bg-white p-6">
-              <h3 className="text-xl font-semibold mb-2">
+
+            <div className="bg-white p-8 rounded-3xl shadow-xl">
+              <h3 className="text-2xl font-black text-black mb-3 uppercase">
                 Do you ship internationally?
               </h3>
-              <p className="text-zinc-600">
-                Yes! We ship worldwide with special focus on London and Tokyo
-                markets. Shipping times vary by location.
+              <p className="text-base text-zinc-700 font-medium leading-relaxed">
+                Yes! We ship worldwide from our Cairo studio. Shipping costs and
+                times vary by location. International orders typically arrive
+                within <strong className="font-bold">7-14 business days</strong>
+                .
               </p>
             </div>
-            <div className="bg-white p-6">
-              <h3 className="text-xl font-semibold mb-2">
-                Can I see the design before you paint it?
+
+            <div className="bg-white p-8 rounded-3xl shadow-xl">
+              <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                Can I provide my own denim item to be painted?
               </h3>
-              <p className="text-zinc-600">
-                Absolutely. We provide digital mockups or sketches for approval
-                before starting the hand-painting process.
+              <p className="text-base text-zinc-700 font-medium leading-relaxed">
+                Absolutely! We love working on pieces with personal
+                significance. Simply ship your item to our Cairo studio, and
+                we'll transform it. Contact us first to discuss condition
+                requirements and pricing.
               </p>
             </div>
-            <div className="bg-white p-6">
-              <h3 className="text-xl font-semibold mb-2">
-                How do I care for my hand-painted piece?
+
+            <div className="bg-white p-8 rounded-3xl shadow-xl">
+              <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                What if I'm not satisfied with my order?
               </h3>
-              <p className="text-zinc-600">
-                We use high-quality fabric paints. Turn inside out, wash cold,
-                and hang dry. Detailed care instructions come with every piece.
+              <p className="text-base text-zinc-700 font-medium leading-relaxed">
+                Customer satisfaction is our priority. We provide design
+                previews before finalizing custom orders. If there's an issue
+                with your piece, contact us within{" "}
+                <strong className="font-bold">7 days of delivery</strong>, and
+                we'll work to make it right.
+              </p>
+            </div>
+
+            <div className="bg-white p-8 rounded-3xl shadow-xl">
+              <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                Do you offer wholesale or collaboration opportunities?
+              </h3>
+              <p className="text-base text-zinc-700 font-medium leading-relaxed">
+                Yes! We're open to wholesale partnerships, boutique
+                collaborations, and artist collaborations. Please email us at{" "}
+                <strong className="font-bold">
+                  partnerships@faces-denim.com
+                </strong>{" "}
+                with your proposal.
+              </p>
+            </div>
+
+            <div className="bg-white p-8 rounded-3xl shadow-xl">
+              <h3 className="text-2xl font-black text-black mb-3 uppercase">
+                How do I care for my hand-painted denim?
+              </h3>
+              <p className="text-base text-zinc-700 font-medium leading-relaxed">
+                Wash inside out in cold water, air dry or tumble dry on low, and
+                avoid bleach. Our eco-friendly paints are durable and designed
+                to last with proper care. Full care instructions are included
+                with every order. Check our{" "}
+                <a
+                  href="/sustainability"
+                  className="text-orange-600 font-black underline"
+                >
+                  Sustainability page
+                </a>{" "}
+                for detailed care tips.
               </p>
             </div>
           </div>
         </div>
       </SectionWrapper>
 
-      {/* CTA */}
-      <SectionWrapper backgroundColor="white">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">
-            Ready to Create Your Piece?
+      {/* Business Hours */}
+      <SectionWrapper backgroundColor="orange">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-5xl md:text-6xl font-black text-black mb-12 text-center uppercase italic">
+            Studio Hours
           </h2>
-          <p className="text-zinc-600 text-lg mb-8">
-            Start your journey to owning unique wearable art today.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button href="/gallery" variant="primary">
-              View Gallery
-            </Button>
-            <Button href="/custom" variant="outline">
-              Customize Now
-            </Button>
+          <div className="max-w-md mx-auto">
+            <div className="bg-white p-10 rounded-3xl shadow-xl text-center">
+              <div className="text-6xl mb-6">🇪🇬</div>
+              <h3 className="text-2xl font-black text-orange-600 mb-4 uppercase">
+                Cairo Studio
+              </h3>
+              <p className="text-lg text-zinc-700 font-bold mb-2">
+                Sunday - Thursday
+              </p>
+              <p className="text-lg text-zinc-700 font-medium mb-4">
+                10:00 AM - 7:00 PM EET
+              </p>
+              <p className="text-sm text-zinc-600 font-medium">
+                Closed on Fridays and Saturdays
+              </p>
+            </div>
           </div>
         </div>
       </SectionWrapper>

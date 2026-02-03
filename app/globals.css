@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --beige: #F5F1E8;
-  --denim-blue: #4B5C78;
+  --background: #fff9f5;
+  --foreground: #1a1a1a;
+  --orange: #ff8c42;
+  --blue: #5b9bd5;
+  --yellow: #ffd166;
+  --warm-bg: #fff4e6;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-beige: var(--beige);
-  --color-denim: var(--denim-blue);
+  --color-orange: var(--orange);
+  --color-blue: var(--blue);
+  --color-yellow: var(--yellow);
+  --color-warm-bg: var(--warm-bg);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-playfair);
 }
@@ -22,10 +26,32 @@ body {
   font-family: var(--font-inter), system-ui, sans-serif;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-playfair), serif;
+  font-weight: 900;
 }
 
 * {
   scroll-behavior: smooth;
+}
+
+/* Organic blob decorations */
+.blob-orange {
+  background: linear-gradient(135deg, #ff8c42 0%, #ff7a33 100%);
+  border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+}
+
+.blob-blue {
+  background: linear-gradient(135deg, #5b9bd5 0%, #4a8bc2 100%);
+  border-radius: 48% 52% 68% 32% / 42% 58% 42% 58%;
+}
+
+.blob-yellow {
+  background: linear-gradient(135deg, #ffd166 0%, #ffc845 100%);
+  border-radius: 58% 42% 55% 45% / 48% 62% 38% 52%;
 }

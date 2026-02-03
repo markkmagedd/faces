@@ -1,186 +1,228 @@
-import SectionWrapper from '@/components/SectionWrapper';
-import Button from '@/components/Button';
+import SectionWrapper from "@/components/SectionWrapper";
+import Button from "@/components/Button";
+import Link from "next/link";
 
 export default function About() {
   return (
     <>
       {/* Hero Section */}
-      <section className="bg-[#F5F1E8] pt-24 pb-16">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-          <h1 className="text-5xl md:text-7xl font-bold text-black mb-6">
+      <section className="bg-gradient-to-br from-orange-400 via-orange-300 to-yellow-400 pt-32 pb-16 relative overflow-hidden">
+        <div className="absolute top-10 right-10 w-64 h-64 blob-blue opacity-30 animate-pulse"></div>
+        <div className="absolute bottom-20 left-10 w-80 h-80 blob-yellow opacity-40"></div>
+
+        <div className="max-w-7xl mx-auto px-6 text-center relative z-10">
+          <h1 className="text-6xl md:text-8xl font-black text-black mb-6 uppercase italic">
             About Faces
           </h1>
-          <p className="text-lg md:text-xl text-zinc-700 max-w-2xl mx-auto">
-            Wearable art that bridges cultures and celebrates individuality.
+          <p className="text-xl md:text-2xl text-black/80 max-w-3xl mx-auto font-bold">
+            From Cairo streets to global fashion. Hand-painted denim that tells
+            your story.
           </p>
         </div>
       </section>
 
-      {/* Brand Story */}
-      <SectionWrapper backgroundColor="white">
-        <div className="max-w-4xl mx-auto">
-          <div className="mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">
-              Our Story
-            </h2>
-            <div className="space-y-6 text-zinc-600 leading-relaxed">
-              <p className="text-lg">
-                Faces began in the vibrant streets of Cairo, where ancient artistry meets
-                contemporary expression. What started as a passion for hand-painted denim
-                has evolved into a global movement celebrating wearable art and cultural
-                fusion.
-              </p>
-              <p className="text-lg">
-                Our founder, inspired by the rich patterns and symbols of Egyptian heritage,
-                wanted to create something that transcended borders—fashion that tells a
-                story, carries meaning, and stands against the disposable culture of fast
-                fashion.
-              </p>
-              <p className="text-lg">
-                Today, Faces is expanding internationally to fashion-forward cities like
-                London and Tokyo, bringing together the best of Egyptian artistry, British
-                streetwear, and Japanese pop-art aesthetics.
-              </p>
+      {/* Origin Story */}
+      <SectionWrapper backgroundColor="warm">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-5xl md:text-6xl font-black text-black mb-6 uppercase italic">
+                Our Story
+              </h2>
+              <div className="space-y-6 text-lg text-zinc-800 font-medium leading-relaxed">
+                <p>
+                  <strong className="text-orange-600 font-black text-xl">
+                    Faces
+                  </strong>{" "}
+                  was born in the vibrant streets of{" "}
+                  <strong className="font-bold">Cairo, Egypt</strong>, where art
+                  and culture blend seamlessly with everyday life. What started
+                  as a personal passion for transforming ordinary denim into
+                  wearable art has grown into a movement.
+                </p>
+                <p>
+                  Every piece we create is{" "}
+                  <strong className="font-bold">hand-painted</strong> by skilled
+                  artists who pour their creativity and soul into each design.
+                  We believe fashion should be personal, unique, and tell a
+                  story—your story.
+                </p>
+                <p>
+                  Based in Cairo, we're bringing authentic Egyptian artistry to
+                  customers around the world, celebrating our cultural heritage
+                  through every hand-painted piece.
+                </p>
+              </div>
             </div>
-          </div>
-
-          {/* Quote */}
-          <div className="bg-black text-white p-12 text-center">
-            <blockquote className="text-2xl md:text-3xl font-bold italic mb-4">
-              "Global Fashion. Local Artistry. <br />
-              Every Piece One-of-a-Kind."
-            </blockquote>
-            <p className="text-zinc-400 text-sm uppercase tracking-wider">
-              — Faces Brand Philosophy
-            </p>
+            <div className="relative">
+              <div className="bg-gradient-to-br from-orange-500 to-yellow-500 p-8 rounded-3xl shadow-2xl">
+                <div className="bg-white p-6 rounded-2xl">
+                  <h3 className="text-3xl font-black text-black mb-4 uppercase">
+                    Our Mission
+                  </h3>
+                  <p className="text-lg text-zinc-800 font-medium">
+                    To transform everyday denim into extraordinary art pieces
+                    that celebrate individuality, creativity, and cultural
+                    heritage.
+                  </p>
+                </div>
+              </div>
+              <div className="absolute -bottom-8 -right-8 w-40 h-40 blob-blue opacity-40"></div>
+            </div>
           </div>
         </div>
       </SectionWrapper>
 
-      {/* Our Values */}
-      <SectionWrapper backgroundColor="beige">
+      {/* Values */}
+      <SectionWrapper backgroundColor="orange">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-black mb-12 text-center">
+          <h2 className="text-5xl md:text-6xl font-black text-black mb-16 text-center uppercase italic">
             What We Stand For
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white p-8">
-              <h3 className="text-2xl font-bold mb-4">Authenticity</h3>
-              <p className="text-zinc-600">
-                Every piece is genuinely hand-painted by skilled artists. No mass production,
-                no shortcuts. Just pure craftsmanship and artistic expression.
+            <div className="bg-white p-10 rounded-3xl shadow-xl transform hover:scale-105 transition-transform">
+              <div className="text-5xl mb-6">🎨</div>
+              <h3 className="text-2xl font-black text-black mb-4 uppercase">
+                Handcrafted Art
+              </h3>
+              <p className="text-zinc-700 text-base font-medium leading-relaxed">
+                Every piece is painted by hand, making each item truly
+                one-of-a-kind. No mass production, no prints—just pure artistic
+                expression.
               </p>
             </div>
-            <div className="bg-white p-8">
-              <h3 className="text-2xl font-bold mb-4">Individuality</h3>
-              <p className="text-zinc-600">
-                We believe fashion should reflect who you are. Each Faces piece is unique,
-                allowing you to own something truly personal and expressive.
+            <div className="bg-white p-10 rounded-3xl shadow-xl transform hover:scale-105 transition-transform">
+              <div className="text-5xl mb-6">🌍</div>
+              <h3 className="text-2xl font-black text-black mb-4 uppercase">
+                Cultural Heritage
+              </h3>
+              <p className="text-zinc-700 text-base font-medium leading-relaxed">
+                We celebrate Egyptian culture and artistry, blending traditional
+                elements with contemporary streetwear to create designs that
+                transcend borders.
               </p>
             </div>
-            <div className="bg-white p-8">
-              <h3 className="text-2xl font-bold mb-4">Sustainability</h3>
-              <p className="text-zinc-600">
-                Made-to-order and upcycling services mean less waste and more thoughtful
-                consumption. Fashion that respects the planet and future generations.
+            <div className="bg-white p-10 rounded-3xl shadow-xl transform hover:scale-105 transition-transform">
+              <div className="text-5xl mb-6">♻️</div>
+              <h3 className="text-2xl font-black text-black mb-4 uppercase">
+                Sustainable Fashion
+              </h3>
+              <p className="text-zinc-700 text-base font-medium leading-relaxed">
+                We upcycle quality denim and use eco-friendly paints, giving old
+                pieces new life while minimizing waste.
               </p>
             </div>
           </div>
         </div>
       </SectionWrapper>
 
-      {/* Craftsmanship */}
+      {/* The Artists */}
       <SectionWrapper backgroundColor="white">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">
-              Craftsmanship & Artistry
-            </h2>
-            <p className="text-zinc-600 leading-relaxed mb-6">
-              Each Faces piece is meticulously hand-painted using high-quality fabric paints
-              that are durable, washable, and long-lasting. Our artists spend hours on each
-              creation, ensuring every stroke adds to the story.
-            </p>
-            <p className="text-zinc-600 leading-relaxed mb-6">
-              We draw inspiration from:
-            </p>
-            <ul className="space-y-3 text-zinc-600">
-              <li className="flex items-start">
-                <span className="mr-3 text-xl">🇪🇬</span>
-                <span>
-                  <strong>Egyptian Heritage:</strong> Ancient symbols, hieroglyphics, and
-                  traditional patterns
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-3 text-xl">🇬🇧</span>
-                <span>
-                  <strong>London Streetwear:</strong> Urban minimalism, thrift culture,
-                  and bold statements
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="mr-3 text-xl">🇯🇵</span>
-                <span>
-                  <strong>Tokyo Pop-Art:</strong> Harajuku style, vibrant doodles, and
-                  experimental fashion
-                </span>
-              </li>
-            </ul>
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl md:text-6xl font-black text-black mb-8 text-center uppercase italic">
+            The Artists Behind The Work
+          </h2>
+          <p className="text-center text-xl text-zinc-700 mb-16 max-w-3xl mx-auto font-medium">
+            Our collective of talented Cairo-based artists brings diverse styles
+            united by a passion for wearable art and Egyptian cultural
+            expression.
+          </p>
+          <div className="grid md:grid-cols-3 gap-10">
+            <div className="text-center">
+              <div className="w-40 h-40 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-6xl shadow-xl">
+                👨‍🎨
+              </div>
+              <h3 className="text-2xl font-black text-black mb-2 uppercase">
+                Traditional Artists
+              </h3>
+              <p className="text-zinc-600 font-bold mb-3 text-lg">
+                Egyptian Heritage
+              </p>
+              <p className="text-zinc-700 text-base font-medium">
+                Specializing in hieroglyphic-inspired designs and bold geometric
+                patterns rooted in ancient Egyptian art and calligraphy.
+              </p>
+            </div>
+            <div className="text-center">
+              <div className="w-40 h-40 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-6xl shadow-xl">
+                👩‍🎨
+              </div>
+              <h3 className="text-2xl font-black text-black mb-2 uppercase">
+                Street Artists
+              </h3>
+              <p className="text-zinc-600 font-bold mb-3 text-lg">
+                Urban Cairo Style
+              </p>
+              <p className="text-zinc-700 text-base font-medium">
+                Bringing Cairo's urban edge and contemporary street art,
+                blending graffiti aesthetics with traditional Egyptian motifs.
+              </p>
+            </div>
+            <div className="text-center">
+              <div className="w-40 h-40 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full mx-auto mb-6 flex items-center justify-center text-white text-6xl shadow-xl">
+                🧑‍🎨
+              </div>
+              <h3 className="text-2xl font-black text-black mb-2 uppercase">
+                Modern Illustrators
+              </h3>
+              <p className="text-zinc-600 font-bold mb-3 text-lg">
+                Contemporary Expression
+              </p>
+              <p className="text-zinc-700 text-base font-medium">
+                Creating vibrant, modern designs with bold colors and expressive
+                illustrations that celebrate individuality and self-expression.
+              </p>
+            </div>
           </div>
-          <div className="aspect-square bg-zinc-200 rounded-sm"></div>
         </div>
       </SectionWrapper>
 
-      {/* Limited Editions */}
-      <SectionWrapper backgroundColor="beige">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">
-            Limited Pieces. Global Reach.
+      {/* Our Studio */}
+      <SectionWrapper backgroundColor="blue">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-5xl md:text-6xl font-black text-black mb-12 text-center uppercase italic">
+            From Cairo to The World
           </h2>
-          <p className="text-zinc-700 text-lg leading-relaxed mb-8">
-            Faces operates on a limited-edition model. We create small capsule collections
-            and custom pieces to maintain exclusivity and ensure every customer owns
-            something truly rare. This approach also aligns with our sustainability
-            commitment—fashion should be cherished, not disposable.
-          </p>
-          <div className="grid md:grid-cols-2 gap-8 text-left mt-12">
-            <div className="bg-white p-6">
-              <h3 className="text-xl font-bold mb-3">Target Markets</h3>
-              <ul className="text-zinc-600 space-y-2 text-sm">
-                <li>• London: Young professionals & creatives (18-35)</li>
-                <li>• Tokyo: Youth subcultures (Harajuku, Shibuya)</li>
-                <li>• Global: Fashion-forward individuals valuing art</li>
-              </ul>
-            </div>
-            <div className="bg-white p-6">
-              <h3 className="text-xl font-bold mb-3">Collection Drops</h3>
-              <ul className="text-zinc-600 space-y-2 text-sm">
-                <li>• Seasonal capsule collections (10-15 pieces)</li>
-                <li>• Custom orders available year-round</li>
-                <li>• Limited global drops for exclusivity</li>
-              </ul>
+          <div className="max-w-2xl mx-auto">
+            <div className="bg-white p-10 rounded-3xl shadow-xl text-center">
+              <h3 className="text-4xl font-black mb-4 text-orange-600 uppercase">
+                🇪🇬 Cairo, Egypt
+              </h3>
+              <p className="text-zinc-800 text-lg font-bold mb-4">
+                Where Art Meets Fashion
+              </p>
+              <p className="text-zinc-700 text-base font-medium leading-relaxed">
+                Our studio in the heart of Cairo is where all the magic happens.
+                Traditional Egyptian artistry meets modern streetwear, and every
+                piece is hand-painted by our talented local artists. From Cairo,
+                we ship our unique creations to customers worldwide who
+                appreciate authentic, handcrafted wearable art.
+              </p>
             </div>
           </div>
         </div>
       </SectionWrapper>
 
       {/* CTA */}
-      <SectionWrapper backgroundColor="white">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-black mb-6">
-            Join the Faces Movement
+      <SectionWrapper backgroundColor="warm">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-5xl md:text-6xl font-black text-black mb-6 uppercase italic">
+            Ready to Wear Your Story?
           </h2>
-          <p className="text-zinc-600 text-lg mb-8">
-            Be part of a global community that values art, authenticity, and sustainability.
+          <p className="text-xl text-zinc-700 mb-10 font-medium">
+            Explore our gallery or design your own custom piece today
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button href="/gallery" variant="primary">
-              View Our Work
-            </Button>
-            <Button href="/custom" variant="outline">
-              Create Your Piece
-            </Button>
+          <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <Link href="/gallery">
+              <Button variant="primary" className="text-lg">
+                View Gallery
+              </Button>
+            </Link>
+            <Link href="/custom">
+              <Button variant="secondary" className="text-lg">
+                Custom Order
+              </Button>
+            </Link>
           </div>
         </div>
       </SectionWrapper>
