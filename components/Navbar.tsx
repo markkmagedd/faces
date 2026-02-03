@@ -54,8 +54,8 @@ const Navbar = () => {
           </ul>
 
           {/* Mobile Menu Button */}
-          <button 
-            className="md:hidden text-zinc-800" 
+          <button
+            className="md:hidden text-zinc-800"
             aria-label="Toggle menu"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
@@ -103,8 +103,8 @@ const Navbar = () => {
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
                     className={`block text-base font-bold uppercase tracking-wide transition-colors py-2 px-4 rounded-lg ${
-                      pathname === link.href 
-                        ? "text-orange-600 bg-orange-50" 
+                      pathname === link.href
+                        ? "text-orange-600 bg-orange-50"
                         : "text-zinc-700 hover:text-orange-500 hover:bg-orange-50"
                     }`}
                   >
